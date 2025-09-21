@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Label Analyzer – Ingredients</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Cropper.js CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="container">
+    <h1>📸 Food Label Analyzer - Micro Project</h1>
+    <p class="text-center"><b>SPN: 2303104, 2303106, 2303118</b></p>
+
+    <div class="upload-section">
+      <label class="upload-label">Upload Ingredients Image:</label>
+      <label class="file-btn">
+        Choose File
+        <input type="file" id="ingredientsInput" accept="image/*">
+      </label>
+      <div class="image-wrapper">
+        <img id="ingredientsPreview" >
+      </div>
+
+      <div id="crop-container"
+        style="display:flex; flex-direction:column; align-items:center; gap:10px; margin-bottom:20px;">
+        <input type="file" id="ingredientsInput" accept="image/*" style="margin-bottom:10px;" />
+        
+        <div id="crop-controls"
+          style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:10px;">
+          <button class="crop-btn" id="rotateLeft">⟲ Rotate Left</button>
+          <button class="crop-btn" id="rotateRight">⟳ Rotate Right</button>
+          <button class="crop-btn" id="zoomIn">➕ Zoom In</button>
+          <button class="crop-btn" id="zoomOut">➖ Zoom Out</button>
+          <button class="crop-btn" id="cropImage">✂️ Crop Image</button>
+        </div>
+      </div>
+    </div>
+
+    <button id="analyzeBtn">🔍 Analyze Ingredients</button>
+
+    <div id="status">Status: Waiting...</div>
+
+    <h3>📖 Result:</h3>
+    <div id="result"></div>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/string-similarity/umd/string-similarity.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
